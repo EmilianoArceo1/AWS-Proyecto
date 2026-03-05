@@ -1,93 +1,245 @@
-<!DOCTYPE html>
-<html lang="es">
-
+<!doctype html>
+<html lang="es" class="scroll-smooth">
 <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emiliano Arceo | Portafolio</title>
+  <meta name="description" content="Ingeniero de Software enfocado en Calidad, Datos y ML." />
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Emiliano Arceo | Resume</title>
-
-<link rel="stylesheet" href="assets/css/style.css">
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      background-color: #020617;
+      background-image: radial-gradient(circle at 50% -20%, #1e1b4b 0%, rgba(2, 6, 23, 0) 50%),
+                        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
 </head>
 
-<body>
+<body class="text-slate-200 antialiased">
+  <header class="sticky top-0 z-50 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#home" class="text-lg font-bold tracking-tighter text-white">
+        EA<span class="text-indigo-500">.</span>
+      </a>
 
-<header class="header">
+      <nav class="hidden gap-8 text-sm font-medium md:flex">
+        <a class="transition hover:text-indigo-400" href="#about">Sobre mí</a>
+        <a class="transition hover:text-indigo-400" href="#projects">Proyectos</a>
+        <a class="transition hover:text-indigo-400" href="#experience">Trayectoria</a>
+        <a class="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300" href="#contact">
+          Contacto <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </nav>
 
-<img src="assets/img/profile.jpg" class="profile">
+      <button id="menuBtn" class="p-2 md:hidden">
+        <i data-lucide="menu" id="menuIcon"></i>
+      </button>
+    </div>
 
-<h1>Emiliano Arceo</h1>
+    <div id="mobileMenu" class="hidden border-t border-white/5 bg-slate-950 md:hidden">
+      <nav class="flex flex-col p-4 space-y-4 text-center">
+        <a class="py-2" href="#about">Sobre mí</a>
+        <a class="py-2" href="#projects">Proyectos</a>
+        <a class="py-2" href="#experience">Trayectoria</a>
+        <a class="py-2 text-indigo-400" href="#contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
 
-<p>Software Engineer | Machine Learning | Data Science</p>
+  <main class="mx-auto max-w-6xl px-6">
+    <section id="home" class="py-20 md:py-32">
+      <div class="grid gap-12 md:grid-cols-[1.2fr_0.8fr] items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Disponible para nuevos retos
+          </div>
 
-</header>
+          <h1 class="text-4xl font-extrabold tracking-tight text-white md:text-6xl lg:leading-[1.1]">
+            Ingeniería de software con enfoque en <span class="bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">datos y calidad</span>.
+          </h1>
 
-<nav class="navbar">
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
+            Estudiante de Ingeniería en Software (UADY). Especializado en construir sistemas escalables y modelos de Machine Learning aplicados.
+          </p>
 
-<a href="#about">Sobre mí</a>
-<a href="#projects">Proyectos</a>
-<a href="#contact">Contacto</a>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#projects" class="rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 shadow-lg shadow-indigo-500/20">
+              Explorar Proyectos
+            </a>
+            <a href="#contact" class="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold transition hover:bg-white/10">
+              Descargar CV
+            </a>
+          </div>
+        </div>
 
-</nav>
+        <aside class="glass rounded-3xl p-8 transition-transform hover:scale-[1.02]">
+          <div class="flex flex-col items-center text-center">
+            <img class="h-24 w-24 rounded-2xl border-2 border-indigo-500/30 object-cover shadow-2xl mb-4" 
+                 src="assets/img/profile.jpg" alt="Emiliano Arceo" />
+            <h2 class="text-xl font-bold text-white">Emiliano Arceo</h2>
+            <p class="text-indigo-400 text-sm mb-6">Software Engineer Student</p>
+            
+            <div class="w-full space-y-3">
+              <a href="#" class="flex items-center gap-3 w-full rounded-xl bg-white/5 p-3 text-sm transition hover:bg-white/10 border border-white/5">
+                <i data-lucide="github" class="w-4 h-4 text-slate-400"></i> GitHub
+              </a>
+              <a href="#" class="flex items-center gap-3 w-full rounded-xl bg-white/5 p-3 text-sm transition hover:bg-white/10 border border-white/5">
+                <i data-lucide="linkedin" class="w-4 h-4 text-slate-400"></i> LinkedIn
+              </a>
+              <a href="mailto:emiliano@email.com" class="flex items-center gap-3 w-full rounded-xl bg-white/5 p-3 text-sm transition hover:bg-white/10 border border-white/5">
+                <i data-lucide="mail" class="w-4 h-4 text-slate-400"></i> emiliano@email.com
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-<section id="about" class="section">
+    <section id="about" class="py-20 border-t border-white/5">
+      <div class="grid gap-12 md:grid-cols-3">
+        <h2 class="text-2xl font-bold text-white">Sobre mí</h2>
+        <div class="md:col-span-2 space-y-6 text-slate-400 leading-relaxed">
+          <p>
+            Me apasiona la intersección entre el desarrollo backend robusto y la ciencia de datos. En la <strong>UADY</strong>, he perfeccionado habilidades en arquitectura de software, asegurando que cada línea de código sea mantenible y eficiente.
+          </p>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="glass rounded-2xl p-5">
+              <h4 class="text-white font-semibold mb-2 flex items-center gap-2">
+                <i data-lucide="code-2" class="w-4 h-4 text-indigo-400"></i> Stack
+              </h4>
+              <p class="text-sm">Node.js, Python, React, PostgreSQL, AWS (EC2, S3).</p>
+            </div>
+            <div class="glass rounded-2xl p-5">
+              <h4 class="text-white font-semibold mb-2 flex items-center gap-2">
+                <i data-lucide="database" class="w-4 h-4 text-indigo-400"></i> Áreas
+              </h4>
+              <p class="text-sm">MLOps, Vision Artificial, APIs RESTful, CI/CD.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<h2>Sobre mí</h2>
+    <section id="projects" class="py-20 border-t border-white/5">
+      <div class="mb-12 flex items-end justify-between">
+        <div>
+          <h2 class="text-3xl font-bold text-white">Proyectos Destacados</h2>
+          <p class="text-slate-400 mt-2">Soluciones reales a problemas técnicos.</p>
+        </div>
+      </div>
 
-<p>
-Estudiante de Ingeniería en Software en la Universidad Autónoma de Yucatán.
-Interesado en machine learning, ciencia de datos y desarrollo de sistemas
-web escalables.
-</p>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="group relative rounded-3xl border border-white/10 bg-white/5 p-8 transition hover:bg-white/[0.07]">
+          <div class="mb-4 flex justify-between items-start">
+            <div class="p-3 bg-indigo-500/10 rounded-2xl">
+              <i data-lucide="home" class="text-indigo-400 w-6 h-6"></i>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="github" class="w-5 h-5"></i></a>
+              <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition">Plataforma Inmobiliaria</h3>
+          <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+            Sistema de gestión con control de acceso granular (RBAC) y visualización de planos interactivos.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-800 border border-white/5">Node.js</span>
+            <span class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-800 border border-white/5">PostgreSQL</span>
+          </div>
+        </article>
 
-</section>
+        <article class="group relative rounded-3xl border border-white/10 bg-white/5 p-8 transition hover:bg-white/[0.07]">
+          <div class="mb-4 flex justify-between items-start">
+            <div class="p-3 bg-cyan-500/10 rounded-2xl">
+              <i data-lucide="brain-circuit" class="text-cyan-400 w-6 h-6"></i>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="github" class="w-5 h-5"></i></a>
+              <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="file-text" class="w-5 h-5"></i></a>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition">Lie Detection System</h3>
+          <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+            Análisis multimodal de señales de audio y video utilizando modelos de Deep Learning.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-800 border border-white/5">Python</span>
+            <span class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-800 border border-white/5">PyTorch</span>
+          </div>
+        </article>
+      </div>
+    </section>
 
-<section id="projects" class="section">
+    <section id="experience" class="py-20 border-t border-white/5">
+      <h2 class="text-2xl font-bold text-white mb-12">Experiencia & Educación</h2>
+      <div class="space-y-8">
+        <div class="relative pl-8 before:absolute before:left-0 before:top-2 before:h-full before:w-[1px] before:bg-white/10">
+          <div class="absolute left-[-4px] top-2 h-2 w-2 rounded-full bg-indigo-500 shadow-[0_0_10px_#6366f1]"></div>
+          <div class="flex flex-col md:flex-row md:justify-between mb-2">
+            <h3 class="font-bold text-white">Ingeniería en Software — UADY</h3>
+            <span class="text-sm text-slate-500">2022 — Presente</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-2xl">Promedio destacado con enfoque en algoritmia y sistemas distribuidos. Participante activo en proyectos de investigación de ML.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<h2>Proyectos</h2>
+  <footer class="border-t border-white/5 py-12 mt-20">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <p class="text-sm text-slate-500">
+        © <span id="year"></span> Emiliano Arceo. Construido con Tailwind & Pasión.
+      </p>
+      <div class="flex gap-6">
+        <a href="#" class="text-slate-500 hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+        <a href="#" class="text-slate-500 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+      </div>
+    </div>
+  </footer>
 
-<div class="project">
+  <script>
+    // Iniciar iconos
+    lucide.createIcons();
 
-<h3>Plataforma Inmobiliaria</h3>
+    // Año
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-<p>
-Sistema web para gestión de propiedades con mapas interactivos
-y arquitectura full-stack.
-</p>
+    // Mobile Menu
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const icon = document.getElementById('menuIcon');
 
-</div>
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      const isHidden = menu.classList.contains('hidden');
+      // Cambiar icono entre menu y x
+      icon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
+      lucide.createIcons();
+    });
 
-<div class="project">
-
-<h3>Detección de Engaño con Deep Learning</h3>
-
-<p>
-Investigación sobre detección multimodal de engaño en video usando
-modelos de aprendizaje profundo.
-</p>
-
-</div>
-
-</section>
-
-<section id="contact" class="section">
-
-<h2>Contacto</h2>
-
-<p>Email: emiliano@email.com</p>
-<p>GitHub: github.com/emiliano</p>
-<p>LinkedIn: linkedin.com/in/emiliano</p>
-
-</section>
-
-<footer>
-
-<p>© 2026 Emiliano Arceo</p>
-
-</footer>
-
+    // Cerrar menú al clickear link
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        icon.setAttribute('data-lucide', 'menu');
+        lucide.createIcons();
+      });
+    });
+  </script>
 </body>
-
 </html>
